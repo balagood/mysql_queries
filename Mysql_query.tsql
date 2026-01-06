@@ -1,0 +1,197 @@
+/*
+create the table for the customers
+*/
+CREATE TABLE `ecommerce`.`customers` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(50) NULL,
+  `email` VARCHAR(50) NULL,
+  `address` VARCHAR(50) NULL,
+  PRIMARY KEY (`id`));
+
+/*
+create the table for the orders
+*/
+CREATE TABLE `ecommerce`.`orders` (
+  `order_id` INT NOT NULL,
+  `customer_id` INT NULL,
+  `order_date` DATE NULL,
+  `total_amount` BIGINT(40) NULL,
+  PRIMARY KEY (`order_id`),
+  INDEX `fk_customer_order_idx` (`customer_id` ASC) VISIBLE,
+  CONSTRAINT `fk_customer_order`
+    FOREIGN KEY (`customer_id`)
+    REFERENCES `ecommerce`.`customer` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+    
+ALTER TABLE `ecommerce`.`orders` 
+ADD COLUMN `product_id` INT NULL AFTER `customer_id`,
+ADD INDEX `fk_order_product_idx` (`product_id` ASC) VISIBLE;
+;
+ALTER TABLE `ecommerce`.`orders` 
+ADD CONSTRAINT `fk_order_product`
+  FOREIGN KEY (`product_id`)
+  REFERENCES `ecommerce`.`products` (`product_id`)
+  ON DELETE NO ACTION
+  ON UPDATE NO ACTION;
+
+
+/*
+create the table for the products
+*/
+CREATE TABLE `ecommerce`.`products` (
+  `product_id` INT NOT NULL,
+  `product_name` VARCHAR(45) NULL,
+  `product_price` BIGINT(40) NULL,
+  `product_description` VARCHAR(255) NULL,
+  PRIMARY KEY (`product_id`));
+
+
+/*
+insert the values in customers table
+*/
+INSERT INTO customers (id, name, email, address) VALUES
+(1, 'Alice Johnson', 'alice.johnson@example.com', '123 Maple Street, Springfield, IL, USA'),
+(2, 'Brian Smith', 'brian.smith@example.com', '45 Oak Avenue, Denver, CO, USA'),
+(3, 'Catherine Lee', 'catherine.lee@example.com', '789 Pine Road, Austin, TX, USA'),
+(4, 'David Brown', 'david.brown@example.com', '56 Elm Street, Seattle, WA, USA'),
+(5, 'Emily Davis', 'emily.davis@example.com', '321 Birch Lane, Boston, MA, USA'),
+(6, 'Frank Wilson', 'frank.wilson@example.com', '654 Cedar Drive, Miami, FL, USA'),
+(7, 'Grace Miller', 'grace.miller@example.com', '987 Walnut Street, Portland, OR, USA'),
+(8, 'Henry Taylor', 'henry.taylor@example.com', '12 Cherry Blvd, Phoenix, AZ, USA'),
+(9, 'Isabella Thomas', 'isabella.thomas@example.com', '34 Willow Way, Dallas, TX, USA'),
+(10, 'Jack White', 'jack.white@example.com', '78 Poplar Street, San Diego, CA, USA'),
+(11, 'Karen Harris', 'karen.harris@example.com', '90 Magnolia Court, Atlanta, GA, USA'),
+(12, 'Liam Martin', 'liam.martin@example.com', '56 Redwood Drive, Chicago, IL, USA'),
+(13, 'Mia Clark', 'mia.clark@example.com', '23 Cypress Street, Houston, TX, USA'),
+(14, 'Noah Lewis', 'noah.lewis@example.com', '67 Palm Avenue, Orlando, FL, USA'),
+(15, 'Olivia Walker', 'olivia.walker@example.com', '89 Dogwood Lane, Raleigh, NC, USA'),
+(16, 'Paul Hall', 'paul.hall@example.com', '101 Ash Street, Detroit, MI, USA'),
+(17, 'Quinn Allen', 'quinn.allen@example.com', '202 Fir Road, Salt Lake City, UT, USA'),
+(18, 'Ruby Young', 'ruby.young@example.com', '303 Spruce Street, San Jose, CA, USA'),
+(19, 'Samuel King', 'samuel.king@example.com', '404 Sycamore Drive, Nashville, TN, USA'),
+(20, 'Tina Scott', 'tina.scott@example.com', '505 Hickory Lane, Charlotte, NC, USA'),
+(21, 'Umar Green', 'umar.green@example.com', '606 Beech Street, Columbus, OH, USA'),
+(22, 'Victoria Adams', 'victoria.adams@example.com', '707 Chestnut Road, Kansas City, MO, USA'),
+(23, 'William Nelson', 'william.nelson@example.com', '808 Linden Avenue, Minneapolis, MN, USA'),
+(24, 'Xavier Carter', 'xavier.carter@example.com', '909 Aspen Street, San Francisco, CA, USA'),
+(25, 'Yara Mitchell', 'yara.mitchell@example.com', '111 Bamboo Drive, Tampa, FL, USA'),
+(26, 'Zachary Perez', 'zachary.perez@example.com', '222 Olive Street, Albuquerque, NM, USA'),
+(27, 'Amelia Brooks', 'amelia.brooks@example.com', '333 Maplewood Lane, Richmond, VA, USA'),
+(28, 'Benjamin Reed', 'benjamin.reed@example.com', '444 Pinecrest Road, Pittsburgh, PA, USA'),
+(29, 'Chloe Rivera', 'chloe.rivera@example.com', '555 Oakwood Drive, Indianapolis, IN, USA'),
+(30, 'Daniel Foster', 'daniel.foster@example.com', '666 Birchwood Street, Sacramento, CA, USA');
+
+
+/*
+insert the values in orders table
+*/
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('1', '1', '2025-12-02', '1000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('2', '1', '2025-12-20', '500');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('3', '2', '2025-12-02', '3000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('4', '2', '2025-12-24', '500');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('5', '3', '2025-12-04', '1000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('6', '3', '2025-12-04', '500');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('7', '1', '2026-01-02', '2000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('8', '2', '2026-01-04', '4000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('9', '3', '2026-01-04', '30000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('10', '1', '2026-01-02', '4000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('11', '2', '2026-01-04', '10000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('12', '2', '2026-01-04', '2000');
+INSERT INTO `ecommerce`.`orders` (`order_id`, `customer_id`, `order_date`, `total_amount`) VALUES ('13', '1', '2026-01-02', '40000');
+
+/*
+insert the values in products table
+*/
+INSERT INTO `ecommerce`.`products` (`product_id`, `product_name`, `product_price`, `product_description`) VALUES ('1', 'A', '10000', 'This for the product A for th product desription');
+INSERT INTO `ecommerce`.`products` (`product_id`, `product_name`, `product_price`, `product_description`) VALUES ('2', 'B', '40000', 'This for the product B for th product desription');
+INSERT INTO `ecommerce`.`products` (`product_id`, `product_name`, `product_price`, `product_description`) VALUES ('3', 'C', '1000', 'This for the product c for th product desription');
+INSERT INTO `ecommerce`.`products` (`product_id`, `product_name`, `product_price`, `product_description`) VALUES ('4', 'D', '2000', 'This for the product d for th product desription');
+
+
+#select the DB
+use ecommerce;
+
+#select the customers table
+select * from customers;
+
+#seleect the orders table
+select * from orders;
+
+#select the products table
+select * from products;
+
+
+#Retrieve all customers who have placed an order in the last 30 days.
+SELECT 
+    c.id, c.name, c.email, o.order_date, o.total_amount
+FROM
+    customers c
+        JOIN
+    orders o ON c.id = o.customer_id where o.order_date >= current_date() - interval 30 day
+ORDER BY c.id;
+
+
+#Get the total amount of all orders placed by each customer.
+SELECT 
+    c.id, c.name, c.email, sum(o.total_amount)
+FROM
+    customers AS c
+        JOIN
+    orders AS o ON c.id = o.customer_id
+GROUP BY c.id order by c.id;
+
+
+#Update the price of Product C to 45.00
+update products set product_price=45 where product_id=3; 
+
+#Add a new column discount to the products table.
+alter table products  add column product_discount int after product_price;
+
+#Retrieve the top 3 products with the highest price.
+select * from products order by product_price desc limit 3;
+ 
+#Get the names of customers who have ordered Product A.
+SELECT 
+    c.id, c.name, o.order_date, o.total_amount, p.product_name
+FROM
+    customers AS c
+        JOIN
+    orders AS o ON c.id = o.order_id
+        JOIN
+    products p ON o.product_id = p.product_id
+WHERE
+    p.product_id = 1; 
+
+ 
+ 
+#Join the orders and customers tables to retrieve the customer's name and order date for each order. 
+ SELECT 
+    c.id, c.name, o.order_date
+FROM
+    customers c
+        JOIN
+    orders o ON c.id = o.customer_id
+ORDER BY o.customer_id;
+
+select * from orders where total_amount > 150;
+ 
+ 
+ /**
+ Normalize the database by creating a separate table for order items and updating the orders table to reference the order_items table.
+**/
+ CREATE TABLE `ecommerce`.`orders_items` (
+  `order_item_id` INT NOT NULL,
+  `order_id` INT NULL,
+  `order_comments` VARCHAR(45) NULL,
+  `order_status` VARCHAR(45) NULL DEFAULT 'active',
+  INDEX `fk_order_update_idx` (`order_id` ASC) VISIBLE,
+  PRIMARY KEY (`order_item_id`),
+  CONSTRAINT `fk_order_update`
+    FOREIGN KEY (`order_id`)
+    REFERENCES `ecommerce`.`orders` (`order_id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+#Retrieve the average total of all orders.
+select avg(total_amount) as average_total from orders;
